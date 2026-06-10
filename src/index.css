@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-canvas: #fafafa;
+    --color-stark: #18181b;
+    --color-accent-blue: #3b82f6;
+    --color-accent-purple: #8b5cf6;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-stark);
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-stark);
+  }
+}
+
+@layer components {
+  /* High-fidelity layout containers */
+  .clinical-card {
+    @apply border border-zinc-200 bg-white p-6 transition-all duration-200;
+  }
+  .clinical-card:hover {
+    @apply border-zinc-400;
+  }
+
+  /* Micro technical labels */
+  .mono-label {
+    @apply font-mono text-[10px] uppercase tracking-widest text-zinc-400;
+  }
+
+  /* Action Triggers */
+  .btn-stark {
+    @apply bg-zinc-900 text-white text-xs font-semibold tracking-wider uppercase px-5 py-3 
+           border border-zinc-900 hover:bg-transparent hover:text-zinc-900 transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-zinc-900 text-xs font-semibold tracking-wider uppercase px-5 py-3 
+           border border-zinc-200 hover:border-zinc-900 transition-all duration-200;
+  }
+
+  /* Structural Table Stylings */
+  .data-table-header {
+    @apply bg-zinc-50 border-b border-zinc-200 font-mono text-[10px] uppercase tracking-wider text-zinc-400 p-4 font-medium;
+  }
+}
+
+/* Fluid UI Page Transition */
+.view-enter-animation {
+  animation: viewFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Minimalist Input Range Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e4e4e7;
+  height: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--color-stark);
+  cursor: ew-resize;
+  transition: transform 0.1s ease;
+}
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
